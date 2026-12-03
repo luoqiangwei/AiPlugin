@@ -77,6 +77,18 @@ git -C skills/impeccable sparse-checkout set skill plugin docs
 
 当前收录 vLLM、SGLang、TensorRT-LLM、LMDeploy、llama.cpp、Ollama、MLX LM、Xinference、Triton Inference Server、Ray Serve（Ray 主仓库）、BentoML 和 KServe，覆盖本地推理、多模型服务及生产部署。
 
+## 任务编排
+
+`schedules/`、`plans/`、`loops/` 平级，用 Markdown 声明任务编排的三层，不依赖运行时即可读懂与人工执行：
+
+| 目录 | 粒度 | 职责 |
+|---|---|---|
+| [schedules](schedules/README.md) | 一个 md = 一个周期任务 | 只声明何时触发、触发什么，用 cron 表达 |
+| [plans](plans/README.md) | 一个 md = 一个方案模板 | 可复用、可参数化的执行步骤，供任务与流程调用 |
+| [loops](loops/README.md) | 一个目录 = 一个流程 | 多个状态文件构成状态机，跨轮次保留游标 |
+
+一层只回答一个问题：调度决定时机，方案决定步骤，流程决定状态转换。步骤只在 `plans/` 维护一份，`loops/` 通过引用复用，不复制内容。
+
 ## AOSP 资料与覆盖
 
 AOSP 知识以官方文档和公开源码为依据，正文采用原创机制归纳，不分发整站手册副本。它需要结合目标分支、产品配置、运行产物和设备证据使用。
